@@ -326,19 +326,9 @@ The total (recursive) dependency count is indicated for each package.
 
   *Notes:* *latticeExtra* provides extra graphical utilities base on *lattice*. *gridExtra* provides miscellaneous functions for *grid* graphics (and consequently for *ggplot2* which is based on *grid*). *gridtext* provides improved text rendering support for *grid* graphics. Many packages offer *ggplot2* extensions, (typically starting with 'gg') such as *ggExtra*, *ggalt*, *ggforce*, *ggh4x*, *ggmap*, *ggtext*, *ggthemes*, *ggrepel*, *ggridges*, *ggfortify*, *ggstatsplot*, *ggeffects*, *ggsignif*, *GGally*, *ggcorrplot*, *ggdendro*, etc.. Users in desperate need for greater performance may also find the (unmaintained) [lwplot](https://github.com/eddelbuettel/lwplot) package useful that provides a faster and lighter version of *ggplot2* with *data.table* backend.
 
-#### Data Manipulation in R Based on Faster Languages
-
-- **[r-polars](https://github.com/pola-rs/r-polars)** provides an R-port to the impressively fast [polars DataFrame's library](https://github.com/pola-rs/polars/) written in Rust (1 dependencies). 
-
-- **[duckplyr](https://github.com/tidyverse/duckplyr)** provides a drop-in replacement for dplyr verbs using DuckDB as the backend, enabling fast and memory-efficient data manipulation for large datasets (22 dependencies).
-
-- **[dataprep](https://github.com/chunshengliang/dataprep)**: Fast data preprocessing and reshaping with C++ / OpenMP / SIMD backends, covering missing-value handling, outlier removal, imputation, transformation, and standardization. Its `melt()` and `dcast()` are benchmarked as leading solutions (18 dependencies).
-
-  *Notes*: Package **[tidypolars](https://github.com/etiennebacher/tidypolars)** provides a *tidyverse*-style wrapper around *r-polars*. 
-
 #### Data Input-Output, Serialization, and Larger-Than-Memory Processing (IO)  
 
-* **[iotools](https://cran.r-project.org/package=iotools)**: High-performance I/O tools for streaming data, including ultra-fast chunk-wise processing and string splitting operations (0 dependencies).
+- **[iotools](https://cran.r-project.org/package=iotools)**: High-performance I/O tools for streaming data, including ultra-fast chunk-wise processing and string splitting operations (0 dependencies).
 
 - **[fst](https://github.com/fstpackage/fst)**: A compressed data file format that is very fast to read and write. Full random access in both rows and columns allows reading subsets from a '.fst' file (2 dependencies). 
 
@@ -351,60 +341,28 @@ The total (recursive) dependency count is indicated for each package.
 
 - **[vroom](https://github.com/tidyverse/vroom)** provides fast reading of delimited files (23 dependencies).
 
+- **[rcxl](https://github.com/vlshields/rcxl)**: Fast reading of `.xlsx` files with a native C parser (0 dependencies).
+
+- **[rapidxlsx](https://github.com/aminfathullah/rapidxlsx)**: Fast writing of `.xlsx` files with a multi-threaded Rust backend (0 dependencies).
+
   *Notes*: *data.table* provides `fread` and `fwrite` for fast reading of delimited files. 
   
-#### Parallelization, High-Performance Computing and Out-Of-Memory Data
+#### Parallelization and High-Performance Computing
 
 - **[mirai](https://github.com/r-lib/mirai)**: Minimalist async evaluation framework for R: a ‘mirai’ evaluates an expression in a parallel process, on the local machine or over the network, returning the result automatically upon completion. Also provides a parallel map function (1 dependency). 
 
 - See also the [High-Performance and Parallel Computing](https://CRAN.R-project.org/view=HighPerformanceComputing) Task View and the [futureverse](https://www.futureverse.org/). 
   
-####  Compiling R
+#### Data Manipulation in R Based on Faster Languages
 
-- **[nCompiler](https://github.com/nimble-dev/nCompiler)**: Compiles R functions to C++, and covers basic math, distributions, vectorized math and linear algebra, as well as basic control flow. R and Compiled C++ functions can also be jointly utilized in the a class 'nClass' that inherits from R6. An in-progress [user-manual](https://htmlpreview.github.io/?https://raw.githubusercontent.com/nimble-dev/nCompiler/master/UserManual/_site/index.html) provides an overview of the package. 
+- **[r-polars](https://github.com/pola-rs/r-polars)** provides an R-port to the impressively fast [polars DataFrame's library](https://github.com/pola-rs/polars/) written in Rust (1 dependencies). 
 
-- **[ast2ast](https://github.com/Konrad1991/ast2ast)**: Also compiles R functions to C++, and is very straightforward to use (it has a single function `translate()` to compile R functions). Supports, linear algebra (matrix product, solve, backsolve/forwardsolve, Cholesky decomposition) and automatic differentiation. [Available on CRAN](https://CRAN.R-project.org/package=ast2ast) (3 dependencies).
+- **[duckplyr](https://github.com/tidyverse/duckplyr)** provides a drop-in replacement for dplyr verbs using DuckDB as the backend, enabling fast and memory-efficient data manipulation for large datasets (22 dependencies).
 
-- **[odin](https://github.com/mrc-ide/odin)**: Implements R to C translation and compilation, but specialized for differential
-  equation solving problems. [Available on CRAN](https://CRAN.R-project.org/package=odin) (8 dependencies). 
+- **[dataprep](https://github.com/chunshengliang/dataprep)**: Fast data preprocessing and reshaping with C++ / OpenMP / SIMD backends, covering missing-value handling, outlier removal, imputation, transformation, and standardization. Its `melt()` and `dcast()` are benchmarked as leading solutions (18 dependencies).
 
-- **[armacmp](https://github.com/dirkschumacher/armacmp)** translates linear algebra code written in R to C++ using the Armadillo Template Library. The package can also be used to write mathematical optimization routines that are translated and optimized in C++ using *RcppEnsmallen*.
+- **[tidypolars](https://github.com/etiennebacher/tidypolars)** provides a *tidyverse*-style wrapper around *r-polars*. 
 
-- **[r2c](https://github.com/brodieG/r2c)** provides compilation of R functions to be applied over many groups (e.g. grouped bivariate linear regression etc.). 
-
-- **[FastR](https://github.com/oracle/fastr)** is a high-performance implementation of the entire R programming language, that can JIT compile R code to run on the [Graal VM](https://www.graalvm.org/).
-
-- **[inline](https://github.com/eddelbuettel/inline)** allows users to write C, C++ or Fortran functions and compile them directly to an R function for use within the R session. [Available on CRAN](https://CRAN.R-project.org/package=inline) (0 dependencies).
-
-- **[quickr](https://github.com/t-kalinowski/quickr)** is an R to Fortran transpiler with data type and shape annotations for high performance. [Available on CRAN](https://CRAN.R-project.org/package=quickr) (3 dependencies).
-
-  *Notes*: Many of these projects are experimental and not available as CRAN packages. 
-
-#### R-like Data Manipulation in Faster Languages
-
-- **[tidypolars](https://github.com/markfairbanks/tidypolars)** is a python library built on top of [polars](https://github.com/pola-rs/polars/) that gives access to methods and functions familiar to R tidyverse users.
-
-- **[Tidier.jl](https://github.com/TidierOrg/Tidier.jl)** provides a Julia implementation of the tidyverse mini-language in Julia. Powered by the [DataFrames.jl](https://github.com/JuliaData/DataFrames.jl) library.
-
-####  R Bindings to Faster Languages
-
-- **[R's C API](http://adv-r.had.co.nz/C-interface.html)** is the most natural way to extend R and does not require additional packages. It is further documented in the [Writing R Extensions Manual](https://cran.r-project.org/doc/manuals/R-exts.html#System-and-foreign-language-interfaces), the [R Internals Manual](https://cran.r-project.org/doc/manuals/r-release/R-ints.html), the **[r-internals](https://github.com/hadley/r-internals)** repository and sometimes referred to in the [R Blog](https://developer.r-project.org/Blog/public/) (and some other Blogs on the web). Users willing to extend R in this way should familiarize themselves with R's garbage collection and [PROTECT Errors](https://github.com/kalibera/cran-checks/blob/master/rchk/PROTECT.md).
-
-- **[Rcpp](https://github.com/RcppCore/Rcpp)** provides seamless R and C++ integration, and is widely used to extend R with C++. Compared to the C API compile time is slower and object files are larger, but users don't need to worry about garbage collection and can use modern C++ as well as a rich set of R-flavored functions and classes (0 dependencies). 
-
-- **[cpp11](https://github.com/r-lib/cpp11)** provides a simpler, header-only R binding to C++ that allows faster compile times and [several other enhancements](https://cpp11.r-lib.org/articles/motivations.html) (0 dependencies). 
-<!-- - **[cpp4r](https://github.com/pachadotdev/cpp4r)** is a fork of *cpp11* providing several enhancements such as converting 'C++' maps to 'R' lists, better handling of matrix attributes, and performance improvements (15 dependencies).-->
-
-- **[tidyCpp](https://github.com/eddelbuettel/tidycpp)** provides a tidy C++ wrapping of the C API of R - to make the C API more amenable to C++ programmers (0 dependencies). 
-
-- **[JuliaCall](https://github.com/Non-Contradiction/JuliaCall)** Provides an R interface to the Julia programming language (11 dependencies). Other interfaces are provided by [XRJulia](https://github.com/johnmchambers/XRJulia) (2 dependencies) and [JuliaConnectoR](https://github.com/stefan-m-lenz/JuliaConnectoR) (0 dependencies).
-
-- **[rextendr](https://github.com/extendr/rextendr)** provides an R interface to the Rust programming language (29 dependencies). 
-
-- **[rJava](https://github.com/s-u/rJava)** provides an R interface to Java (0 dependencies). 
-
-  *Notes*: There are many Rcpp extension packages binding R to powerful C++ libraries, such as linear algebra through *RcppArmadillo* and *RcppEigen*, thread-safe parallelism through *RcppParallel* etc. 
-  
 #### Tidyverse-like Data Manipulation built on *data.table*
 
 - **[tidytable](https://github.com/markfairbanks/tidytable)**: A tidy interface to *data.table* that is *rlang* compatible. Quite comprehensive implementation of *dplyr*, *tidyr* and *purr* functions. Package uses a class *tidytable* that inherits from *data.table*. The `dt()` function makes *data.table* syntax pipeable (12 total dependencies). 
@@ -431,6 +389,52 @@ The total (recursive) dependency count is indicated for each package.
 
   *Notes*: These packages are wrappers around *collapse* and do not introduce own compiled code. 
 
+#### R-like Data Manipulation in Faster Languages
+
+- **[tidypolars](https://github.com/markfairbanks/tidypolars)** is a Python library built on top of [polars](https://github.com/pola-rs/polars/) that gives access to methods and functions familiar to R tidyverse users.
+
+- **[Tidier.jl](https://github.com/TidierOrg/Tidier.jl)** provides a Julia implementation of the tidyverse mini-language in Julia. Powered by the [DataFrames.jl](https://github.com/JuliaData/DataFrames.jl) library.
+
+####  Compiling R
+
+- **[nCompiler](https://github.com/nimble-dev/nCompiler)**: Compiles R functions to C++, and covers basic math, distributions, vectorized math and linear algebra, as well as basic control flow. R and Compiled C++ functions can also be jointly utilized in the a class 'nClass' that inherits from R6. An in-progress [user-manual](https://htmlpreview.github.io/?https://raw.githubusercontent.com/nimble-dev/nCompiler/master/UserManual/_site/index.html) provides an overview of the package. 
+
+- **[ast2ast](https://github.com/Konrad1991/ast2ast)**: Also compiles R functions to C++, and is very straightforward to use (it has a single function `translate()` to compile R functions). Supports, linear algebra (matrix product, solve, backsolve/forwardsolve, Cholesky decomposition) and automatic differentiation. [Available on CRAN](https://CRAN.R-project.org/package=ast2ast) (3 dependencies).
+
+- **[odin](https://github.com/mrc-ide/odin)**: Implements R to C translation and compilation, but specialized for differential
+  equation solving problems. [Available on CRAN](https://CRAN.R-project.org/package=odin) (8 dependencies). 
+
+- **[armacmp](https://github.com/dirkschumacher/armacmp)** translates linear algebra code written in R to C++ using the Armadillo Template Library. The package can also be used to write mathematical optimization routines that are translated and optimized in C++ using *RcppEnsmallen*.
+
+- **[r2c](https://github.com/brodieG/r2c)** provides compilation of R functions to be applied over many groups (e.g. grouped bivariate linear regression etc.). 
+
+- **[FastR](https://github.com/oracle/fastr)** is a high-performance implementation of the entire R programming language, that can JIT compile R code to run on the [Graal VM](https://www.graalvm.org/).
+
+- **[inline](https://github.com/eddelbuettel/inline)** allows users to write C, C++ or Fortran functions and compile them directly to an R function for use within the R session. [Available on CRAN](https://CRAN.R-project.org/package=inline) (0 dependencies).
+
+- **[quickr](https://github.com/t-kalinowski/quickr)** is an R to Fortran transpiler with data type and shape annotations for high performance. [Available on CRAN](https://CRAN.R-project.org/package=quickr) (3 dependencies).
+
+  *Notes*: Many of these projects are experimental and not available as CRAN packages. 
+
+####  R Bindings to Faster Languages
+
+- **[R's C API](http://adv-r.had.co.nz/C-interface.html)** is the most natural way to extend R and does not require additional packages. It is further documented in the [Writing R Extensions Manual](https://cran.r-project.org/doc/manuals/R-exts.html#System-and-foreign-language-interfaces), the [R Internals Manual](https://cran.r-project.org/doc/manuals/r-release/R-ints.html), the **[r-internals](https://github.com/hadley/r-internals)** repository and sometimes referred to in the [R Blog](https://developer.r-project.org/Blog/public/) (and some other Blogs on the web). Users willing to extend R in this way should familiarize themselves with R's garbage collection and [PROTECT Errors](https://github.com/kalibera/cran-checks/blob/master/rchk/PROTECT.md).
+
+- **[Rcpp](https://github.com/RcppCore/Rcpp)** provides seamless R and C++ integration, and is widely used to extend R with C++. Compared to the C API compile time is slower and object files are larger, but users don't need to worry about garbage collection and can use modern C++ as well as a rich set of R-flavored functions and classes (0 dependencies). 
+
+- **[cpp11](https://github.com/r-lib/cpp11)** provides a simpler, header-only R binding to C++ that allows faster compile times and [several other enhancements](https://cpp11.r-lib.org/articles/motivations.html) (0 dependencies). 
+<!-- - **[cpp4r](https://github.com/pachadotdev/cpp4r)** is a fork of *cpp11* providing several enhancements such as converting 'C++' maps to 'R' lists, better handling of matrix attributes, and performance improvements (15 dependencies).-->
+
+- **[tidyCpp](https://github.com/eddelbuettel/tidycpp)** provides a tidy C++ wrapping of the C API of R - to make the C API more amenable to C++ programmers (0 dependencies). 
+
+- **[JuliaCall](https://github.com/Non-Contradiction/JuliaCall)** Provides an R interface to the Julia programming language (11 dependencies). Other interfaces are provided by [XRJulia](https://github.com/johnmchambers/XRJulia) (2 dependencies) and [JuliaConnectoR](https://github.com/stefan-m-lenz/JuliaConnectoR) (0 dependencies).
+
+- **[rextendr](https://github.com/extendr/rextendr)** provides an R interface to the Rust programming language (29 dependencies). 
+
+- **[rJava](https://github.com/s-u/rJava)** provides an R interface to Java (0 dependencies). 
+
+  *Notes*: There are many Rcpp extension packages binding R to powerful C++ libraries, such as linear algebra through *RcppArmadillo* and *RcppEigen*, thread-safe parallelism through *RcppParallel* etc. 
+  
 ***
   
 #### Adding to this list  
