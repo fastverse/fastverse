@@ -10,6 +10,7 @@
  [![Conda Version](https://img.shields.io/conda/vn/conda-forge/r-fastverse.svg)](https://anaconda.org/conda-forge/r-fastverse)
  [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/r-fastverse.svg)](https://anaconda.org/conda-forge/r-fastverse)
  [![dependencies](https://tinyverse.netlify.app/badge/fastverse)](https://CRAN.R-project.org/package=fastverse)
+ [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/fastverse/fastverse)
 <!--
 [![Codecov test coverage](https://codecov.io/gh/fastverse/fastverse/branch/master/graph/badge.svg)](https://codecov.io/gh/fastverse/fastverse?branch=master) 
 [![minimal R version](https://img.shields.io/badge/R%3E%3D-2.10-6666ff.svg)](https://cran.r-project.org/) -->
@@ -296,6 +297,10 @@ The total (recursive) dependency count is indicated for each package.
 
 - **[igraph](https://github.com/igraph)**: Provides and R port to the *igraph* C library for complex network analysis and graph theory (11 dependencies).
 
+- **[dbscan](https://github.com/mhahsler/dbscan)**: Fast C++-based implementation of density-based clustering algorithms including DBSCAN, HDBSCAN, OPTICS, and related methods. Also provides k-nearest neighbor search and shared nearest neighbor clustering (4 dependencies).
+
+- **[leaderCluster](https://cran.r-project.org/package=leaderCluster)**: Implements the leader clustering algorithm for efficiently clustering large datasets, particularly suited for geospatial point data (0 dependencies).
+
   *Notes*: *collapse* can be used for efficient manipulation and computations on *sf* data frames. *sf* also offers tight integration with *dplyr*. Another efficient routing package is [*dodgr*](https://github.com/UrbanAnalyst/dodgr) (45 dependencies). [*sfnetworks*](https://github.com/luukvdmeer/sfnetworks) allows network analysis combining *sf* and *igraph* (42 dependencies) and functions for network cleaning (partly taken from [tidygraph](https://github.com/thomasp85/tidygraph) which also wraps *igraph*). [*stplanr*](https://github.com/ropensci/stplanr) facilitates sustainable transport planning with R, including very useful helpers such as `overline()` to turn a set of linestrings (routes) into a network (45 dependencies). 
 
 
@@ -327,6 +332,8 @@ The total (recursive) dependency count is indicated for each package.
 
 - **[duckplyr](https://github.com/tidyverse/duckplyr)** provides a drop-in replacement for dplyr verbs using DuckDB as the backend, enabling fast and memory-efficient data manipulation for large datasets (22 dependencies).
 
+- **[dataprep](https://github.com/chunshengliang/dataprep)**: Fast data preprocessing and reshaping with C++ / OpenMP / SIMD backends, covering missing-value handling, outlier removal, imputation, transformation, and standardization. Its `melt()` and `dcast()` are benchmarked as leading solutions (18 dependencies).
+
   *Notes*: Package **[tidypolars](https://github.com/etiennebacher/tidypolars)** provides a *tidyverse*-style wrapper around *r-polars*. 
 
 #### Data Input-Output, Serialization, and Larger-Than-Memory Processing (IO)  
@@ -356,7 +363,7 @@ The total (recursive) dependency count is indicated for each package.
 
 - **[nCompiler](https://github.com/nimble-dev/nCompiler)**: Compiles R functions to C++, and covers basic math, distributions, vectorized math and linear algebra, as well as basic control flow. R and Compiled C++ functions can also be jointly utilized in the a class 'nClass' that inherits from R6. An in-progress [user-manual](https://htmlpreview.github.io/?https://raw.githubusercontent.com/nimble-dev/nCompiler/master/UserManual/_site/index.html) provides an overview of the package. 
 
-- **[ast2ast](https://github.com/Konrad1991/ast2ast)**: Also compiles R functions to C++, and is very straightforward to use (it has a single function `translate()` to compile R functions), but less flexible than [nCompiler](https://github.com/nimble-dev/nCompiler) (e.g. it currently does not support linear algebra). [Available on CRAN](https://CRAN.R-project.org/package=ast2ast) (6 dependencies).
+- **[ast2ast](https://github.com/Konrad1991/ast2ast)**: Also compiles R functions to C++, and is very straightforward to use (it has a single function `translate()` to compile R functions). Supports, linear algebra (matrix product, solve, backsolve/forwardsolve, Cholesky decomposition) and automatic differentiation. [Available on CRAN](https://CRAN.R-project.org/package=ast2ast) (3 dependencies).
 
 - **[odin](https://github.com/mrc-ide/odin)**: Implements R to C translation and compilation, but specialized for differential
   equation solving problems. [Available on CRAN](https://CRAN.R-project.org/package=odin) (8 dependencies). 
