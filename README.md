@@ -341,6 +341,10 @@ The total (recursive) dependency count is indicated for each package.
 
 - **[vroom](https://github.com/tidyverse/vroom)** provides fast reading of delimited files (23 dependencies).
 
+- **[rcxl](https://github.com/vlshields/rcxl)**: Fast reading of `.xlsx` files with a native C parser (0 dependencies).
+
+- **[rapidxlsx](https://github.com/aminfathullah/rapidxlsx)**: Fast writing of `.xlsx` files with a multi-threaded Rust backend (0 dependencies).
+
   *Notes*: *data.table* provides `fread` and `fwrite` for fast reading of delimited files. 
   
 #### Parallelization and High-Performance Computing
@@ -357,7 +361,7 @@ The total (recursive) dependency count is indicated for each package.
 
 - **[dataprep](https://github.com/chunshengliang/dataprep)**: Fast data preprocessing and reshaping with C++ / OpenMP / SIMD backends, covering missing-value handling, outlier removal, imputation, transformation, and standardization. Its `melt()` and `dcast()` are benchmarked as leading solutions (18 dependencies).
 
-  *Notes*: Package **[tidypolars](https://github.com/etiennebacher/tidypolars)** provides a *tidyverse*-style wrapper around *r-polars*. 
+- **[tidypolars](https://github.com/etiennebacher/tidypolars)** provides a *tidyverse*-style wrapper around *r-polars*. 
 
 #### Tidyverse-like Data Manipulation built on *data.table*
 
@@ -387,7 +391,7 @@ The total (recursive) dependency count is indicated for each package.
 
 #### R-like Data Manipulation in Faster Languages
 
-- **[tidypolars](https://github.com/markfairbanks/tidypolars)** is a python library built on top of [polars](https://github.com/pola-rs/polars/) that gives access to methods and functions familiar to R tidyverse users.
+- **[tidypolars](https://github.com/markfairbanks/tidypolars)** is a Python library built on top of [polars](https://github.com/pola-rs/polars/) that gives access to methods and functions familiar to R tidyverse users.
 
 - **[Tidier.jl](https://github.com/TidierOrg/Tidier.jl)** provides a Julia implementation of the tidyverse mini-language in Julia. Powered by the [DataFrames.jl](https://github.com/JuliaData/DataFrames.jl) library.
 
